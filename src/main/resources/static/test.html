@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Test</title></head>
+<body>
+<h1>Тест загрузки пользователей</h1>
+<table border="1">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody id="test-body"></tbody>
+</table>
+
+<script>
+    async function load() {
+        try {
+            const resp = await fetch('/api/users');
+            if (!resp.ok) throw new Error('Status ' + resp.status);
+            const users = await resp.json();
+            const tbody = document.getElementById('test-body');
+            tbody.innerHTML = users.map(u => `<tr><td>${u.id}</td><td>${u.name}</td></tr>`).join('');
+        } catch (e) {
+            document.body.innerHTML += '<p style="color:red">Ошибка: ' + e.message + '</p>';
+        }
+    }
+    load();
+</script>
+</body>
+</html>

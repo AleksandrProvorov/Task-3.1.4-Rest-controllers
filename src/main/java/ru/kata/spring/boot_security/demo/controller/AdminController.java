@@ -28,10 +28,6 @@ public class AdminController {
     public String listUsers(Model model, Authentication authentication) {
         User currentUser = (User) authentication.getPrincipal();
         model.addAttribute("currentUser", currentUser);
-        for (User u : userService.getAllUsers()) {
-            System.out.println(u);
-        }
-        model.addAttribute("users", userService.getAllUsers());
         model.addAttribute("allRoles", roleService.getAllRoles());
         return "admin/users";
     }
