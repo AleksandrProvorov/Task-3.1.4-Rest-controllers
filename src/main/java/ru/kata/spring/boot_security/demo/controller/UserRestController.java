@@ -32,7 +32,6 @@ public class UserRestController {
     @PostMapping()
     public ResponseEntity<User> createUser(@RequestBody User user) {
         userService.saveOrUpdate(user);
-        // Можно вернуть созданного пользователя (теперь у него есть id)
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 

@@ -1,6 +1,8 @@
 package ru.kata.spring.boot_security.demo.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -45,7 +47,8 @@ public class User implements UserDetails {
     @Email(message = "email должен быть валидным!")
     private String email;
 
-    @JsonIgnore
+    @JsonProperty("authorities")
+    @JsonDeserialize(contentAs = Role.class)
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
@@ -60,6 +63,7 @@ public class User implements UserDetails {
         this.email = email;
     }
 
+    @JsonIgnore
     public Set<Role> getRoles() {
         return roles;
     }

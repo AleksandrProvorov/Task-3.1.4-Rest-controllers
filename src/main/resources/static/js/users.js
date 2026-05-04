@@ -104,6 +104,9 @@ async function submitEditForm(event) {
         authorities: Array.from(document.getElementById('edit-roles').selectedOptions)
             .map(opt => ({ id: opt.value, name: opt.textContent }))
     };
+    if (!data.password) {
+        delete data.password;
+    }
 
     try {
         const response = await fetch(`/api/users/${id}`, {
