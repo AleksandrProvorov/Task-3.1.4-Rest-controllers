@@ -172,14 +172,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const form = document.getElementById('new-user-form');
 
         const formData = new FormData(form);
+
+        const password = formData.get('password');
+        if (!password || password.trim() === '') {
+            alert('Password must not be empty!');
+            return;
+        }
         const user = {
             name: formData.get('name'),
             username: formData.get('username'),
             age: formData.get('age'),
             email: formData.get('email'),
-            password: formData.get('password'),
-
-            roles: Array.from(form.querySelector('select[name="roles"]').selectedOptions)
+            password: password,
+            authorities: Array.from(form.querySelector('select[name="roles"]').selectedOptions)
                 .map(opt => ({ id: opt.value }))
         };
 
